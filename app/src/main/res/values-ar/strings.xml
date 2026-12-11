@@ -323,4 +323,8 @@
     <string name="download_failed_translation_batch">فشل تنزيل الترجمات ذات الجودة الأفضل</string>
     <string name="settings_http_server_title">خادم API</string>
     <string name="tts_synthesis_error">فشل توليف الكلام لـ %1$s: %2$s</string>
+    <string name="settings_ui_language">لغة التطبيق</string>
+    <string name="ui_language_system">لغة الهاتف</string>
+    <string name="ui_language_arabic">العربية</string>
+    <string name="ui_language_english">English</string>
 </resources>

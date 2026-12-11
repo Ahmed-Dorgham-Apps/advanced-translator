@@ -17,6 +17,7 @@
 
 package dev.davidv.translator
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -25,6 +26,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
+import dev.davidv.translator.UiLocale
 import dev.davidv.translator.browser.BrowserActivity
 import dev.davidv.translator.ui.TranslatorViewModel
 import dev.davidv.translator.ui.TranslatorViewModelFactory
@@ -32,6 +34,9 @@ import dev.davidv.translator.ui.screens.TranslatorApp
 import dev.davidv.translator.ui.theme.TranslatorTheme
 
 class ProcessTextActivity : ComponentActivity() {
+  override fun attachBaseContext(newBase: Context) {
+    super.attachBaseContext(UiLocale.wrap(newBase))
+  }
   private var textToTranslate: String = ""
   private var launchMode: LaunchMode = LaunchMode.Normal
   private lateinit var viewModel: TranslatorViewModel

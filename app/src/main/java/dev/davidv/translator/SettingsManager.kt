@@ -75,6 +75,7 @@ class SettingsManager(
     val enableOutputTransliteration = prefs.getBoolean("enable_output_transliteration", defaults.enableOutputTransliteration)
     val useExternalStorage = prefs.getBoolean("use_external_storage", defaults.useExternalStorage)
     val fontFactor = prefs.getFloat("font_factor", defaults.fontFactor)
+    val uiLanguage = prefs.getString("ui_language", defaults.uiLanguage) ?: defaults.uiLanguage
     val showTransliterationOnInput = prefs.getBoolean("show_transliteration_on_input", defaults.showTransliterationOnInput)
     val onlyShowOutputOnReadonlyModal =
       prefs.getBoolean(
@@ -191,6 +192,7 @@ class SettingsManager(
       httpServerEnabled = httpServerEnabled,
       httpServerPort = httpServerPort,
       httpServerBindMode = httpServerBindMode,
+      uiLanguage = uiLanguage,
     )
   }
 
@@ -247,6 +249,13 @@ class SettingsManager(
       }
       if (newSettings.fontFactor != currentSettings.fontFactor) {
         putFloat("font_factor", newSettings.fontFactor)
+      }
+      if (newSettings.uiLanguage != currentSettings.uiLanguage) {
+        if (newSettings.uiLanguage.isNotEmpty()) {
+          putString("ui_language", newSettings.uiLanguage)
+        } else {
+          remove("ui_language")
+        }
       }
       if (newSettings.showTransliterationOnInput != currentSettings.showTransliterationOnInput) {
         putBoolean("show_transliteration_on_input", newSettings.showTransliterationOnInput)

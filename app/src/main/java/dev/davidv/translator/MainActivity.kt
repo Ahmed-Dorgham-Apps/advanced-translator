@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
   // Identity in production; only the UI-export test flips UiExportRecorder.active to record which
   // R.string each rendered label resolved from.
   override fun attachBaseContext(newBase: Context) {
-    super.attachBaseContext(UiExportRecorder.wrap(newBase))
+    super.attachBaseContext(UiLocale.wrap(UiExportRecorder.wrap(newBase)))
   }
 
   private var textToTranslate: String = ""

@@ -17,6 +17,7 @@
 
 package dev.davidv.translator.ui.components
 
+import android.content.Context
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -79,6 +80,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.IntentCompat
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.lifecycleScope
+import dev.davidv.translator.UiLocale
 import dev.davidv.translator.R
 import dev.davidv.translator.TranslatorApplication
 import kotlinx.coroutines.Dispatchers
@@ -94,6 +96,9 @@ private const val HANDLE_HIT_RADIUS_PX = 80f
 private const val HANDLE_DRAW_RADIUS_PX = 18f
 
 class DocAlignActivity : ComponentActivity() {
+  override fun attachBaseContext(newBase: Context) {
+    super.attachBaseContext(UiLocale.wrap(newBase))
+  }
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge(

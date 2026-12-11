@@ -70,4 +70,6 @@ data class AppSettings(
   val httpServerEnabled: Boolean = false,
   val httpServerPort: Int = 5000,
   val httpServerBindMode: HttpServerBindMode = HttpServerBindMode.LOCALHOST,
+  // Empty means "follow the system language". Otherwise an IETF tag such as "ar" or "en".
+  val uiLanguage: String = "",
 )

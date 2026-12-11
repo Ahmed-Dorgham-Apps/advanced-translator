@@ -17,6 +17,7 @@
 
 package dev.davidv.translator.browser
 
+import android.content.Context
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
@@ -73,6 +74,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Popup
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.davidv.translator.UiLocale
 import dev.davidv.translator.Language
 import dev.davidv.translator.R
 import dev.davidv.translator.TranslationCoordinator
@@ -93,6 +95,9 @@ import org.json.JSONObject
 import java.util.UUID
 
 class BrowserActivity : ComponentActivity() {
+  override fun attachBaseContext(newBase: Context) {
+    super.attachBaseContext(UiLocale.wrap(newBase))
+  }
   companion object {
     const val EXTRA_URL = "url"
     const val EXTRA_SOURCE_LANG = "source_lang"

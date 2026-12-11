@@ -48,6 +48,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -1221,6 +1222,32 @@ fun SettingsScreen(
           )
         },
       )
+
+          Text(
+            text = stringResource(R.string.settings_ui_language),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            listOf(
+              "" to R.string.ui_language_system,
+              "ar" to R.string.ui_language_arabic,
+              "en" to R.string.ui_language_english,
+            ).forEach { (tag, labelRes) ->
+              FilterChip(
+                selected = settings.uiLanguage == tag,
+                onClick = {
+                  onSettingsChange { it.copy(uiLanguage = tag) }
+                  (context as? android.app.Activity)?.recreate()
+                },
+                label = { Text(stringResource(labelRes)) },
+              )
+            }
+          }
     }
   }
 
