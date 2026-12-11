@@ -83,13 +83,22 @@ jobs:
             cargo install cargo-ndk --version "${CARGO_NDK_VERSION}" --locked
           fi
 
-      - name: Install Android NDK and platform
+      - name: Install Android NDK, platform and CMake
         run: |
           yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --install \
-            "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;35.0.0" > /dev/null
+            "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;35.0.0" "cmake;3.22.1" > /dev/null
 
+      # The vendored sentencepiece in slimt-sys still declares cmake_minimum_required below 3.5,
+      # which CMake 4 on the runner refuses. The SDK's CMake 3.22.1 is the version this project
+      # is known to build with, so put it first on PATH for the native build.
       - name: Build release APK (${{ matrix.abi }})
-        run: ./gradlew assembleRelease -PtargetAbi=${{ matrix.abi }} --no-daemon --stacktrace
+        run: |
+          set -euo pipefail
+          SDK_CMAKE="${ANDROID_SDK_ROOT}/cmake/3.22.1/bin"
+          "${SDK_CMAKE}/cmake" --version
+          export PATH="${SDK_CMAKE}:${PATH}"
+          export CMAKE_MAKE_PROGRAM="${SDK_CMAKE}/ninja"
+          ./gradlew assembleRelease -PtargetAbi=${{ matrix.abi }} --no-daemon --stacktrace
 
       - name: Report the built APK
         run: |
