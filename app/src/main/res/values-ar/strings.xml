@@ -362,4 +362,20 @@
     <string name="narrate_screen_settings">الإعدادات. كل ما يمكنك تغييره في التطبيق: اللغات، وسلوك الترجمة، ومكان النافذة المنبثقة، ولغة التطبيق في الأسفل.</string>
     <string name="narrate_screen_help">المساعدة. ثلاثة صفوف: الحصول على مساعدة، والإبلاغ عن مشكلة، وادعم التطوير.</string>
     <string name="narrate_screen_guide">الدليل. كل بطاقة تشرح طريقة لاستخدام المترجم، ولكل صف عنوانه وشرحه.</string>
+    <string name="narrate_tap_notification">يبقي إشعارًا دائمًا تضغط عليه لتفتح نافذة المترجم من أي مكان.</string>
+    <string name="narrate_clear_browsing">يحذف ملفات تعريف الارتباط والذاكرة المؤقتة والتخزين المحلي للمتصفح المدمج كل مرة يُغلق فيها.</string>
+    <string name="narrate_tts_urls">عندما يقرأ التطبيق النص بصوت عالٍ، يقرأ عناوين الويب والوسوم أيضًا بدل تجاوزها.</string>
+    <string name="narrate_hide_input">في النافذة المنبثقة، يخفي النص الأصلي ويترك الترجمة فقط.</string>
+    <string name="narrate_external_storage">يخزّن حزم اللغة المنزّلة في التخزين المشترك بدل مجلد التطبيق، فتبقى بعد إعادة تثبيت التطبيق.</string>
+    <string name="narrate_no_autodetect">يمنع التطبيق من تخمين لغة المصدر؛ تختارها أنت بنفسك.</string>
+    <string name="narrate_screen_translate">يترجم النص الظاهر على شاشة تطبيق آخر. تجريبي، وقد يفوّت بعض النص أو يتداخل.</string>
+    <string name="narrate_multi_target">يتيح لك أكثر من لغة مستهدفة واحدة والتبديل بينها بسرعة.</string>
+    <string name="narrate_translit_output">يعرض النص المترجَم بحروف لاتينية تحته، للغات التي لا تقرأها.</string>
+    <string name="narrate_translit_input">يعرض النص الأصلي بحروف لاتينية تحته.</string>
+    <string name="narrate_translit_japanese">يضع مسافات بين المقاطع اليابانية في الكتابة الصوتية ليسهل متابعتها.</string>
+    <string name="narrate_pdf_images">يترجم أيضًا الصور داخل ملفات PDF، وليس نصها فقط.</string>
+    <string name="narrate_camera_live">يفتح الكاميرا وتترجم باستمرار بدل التقاط صورة واحدة.</string>
+    <string name="narrate_register_browser">يجعل التطبيق يظهر في القائمة عند فتح رابط من تطبيق آخر، لتترجم الصفحة.</string>
+    <string name="narrate_http_server">يسمح لتطبيقات أخرى على نفس الهاتف بطلب الترجمات من هذا التطبيق عبر اتصال محلي.</string>
+    <string name="narrate_narrate_all">عندما يصل قارئ الشاشة إلى أي زر، يقول أيضًا ما يفعله هذا الزر.</string>
 </resources>

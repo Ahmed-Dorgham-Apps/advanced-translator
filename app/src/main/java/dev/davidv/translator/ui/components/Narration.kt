@@ -17,10 +17,12 @@
 
 package dev.davidv.translator.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 
@@ -59,3 +61,22 @@ fun Modifier.narrated(
   } else {
     this
   }
+
+/**
+ * The modifier for a control that already announces its own state, such as a switch: the label and
+ * the explanation become its description, and the control still reports whether it is on or off.
+ */
+@Composable
+fun narratedControl(
+  @StringRes labelRes: Int,
+  @StringRes explanationRes: Int,
+  enabled: Boolean,
+): Modifier {
+  val label = stringResource(labelRes)
+  val explanation = stringResource(explanationRes)
+  return if (enabled) {
+    Modifier.semantics { contentDescription = "$label. $explanation" }
+  } else {
+    Modifier
+  }
+}

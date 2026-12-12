@@ -85,6 +85,7 @@ import dev.davidv.translator.Language
 import dev.davidv.translator.LanguageCatalog
 import dev.davidv.translator.PermissionHelper
 import dev.davidv.translator.ui.components.AnnounceOnOpen
+import dev.davidv.translator.ui.components.narratedControl
 import dev.davidv.translator.R
 import dev.davidv.translator.ReadonlyModalOutputAlignment
 import dev.davidv.translator.ReadonlyPopupSize
@@ -442,6 +443,7 @@ fun SettingsScreen(
             }
 
             Switch(
+              modifier = narratedControl(R.string.settings_tap_notification, R.string.narrate_tap_notification, settings.narrateAllControls),
               checked = settings.tapToTranslateEnabled,
               onCheckedChange = { checked ->
                 if (checked) {
@@ -506,6 +508,7 @@ fun SettingsScreen(
               )
             }
             Switch(
+              modifier = narratedControl(R.string.settings_clear_browsing, R.string.narrate_clear_browsing, settings.narrateAllControls),
               checked = settings.clearWebTranslatorDataOnClose,
               onCheckedChange = { enabled ->
                 onSettingsChange { it.copy(clearWebTranslatorDataOnClose = enabled) }
@@ -541,6 +544,7 @@ fun SettingsScreen(
               modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             Switch(
+              modifier = narratedControl(R.string.settings_tts_read_urls_hashtags, R.string.narrate_tts_urls, settings.narrateAllControls),
               checked = settings.ttsReadUrlsAndHashtags,
               onCheckedChange = { enabled ->
                 onSettingsChange { it.copy(ttsReadUrlsAndHashtags = enabled) }
@@ -583,6 +587,7 @@ fun SettingsScreen(
             }
 
             Switch(
+              modifier = narratedControl(R.string.settings_hide_input, R.string.narrate_hide_input, settings.narrateAllControls),
               checked = settings.onlyShowOutputOnReadonlyModal,
               onCheckedChange = { checked ->
                 onSettingsChange { it.copy(onlyShowOutputOnReadonlyModal = checked) }
@@ -937,6 +942,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_external_storage, R.string.narrate_external_storage, settings.narrateAllControls),
                 checked = settings.useExternalStorage,
                 onCheckedChange = { checked ->
                   if (checked) {
@@ -975,6 +981,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_disable_autodetect, R.string.narrate_no_autodetect, settings.narrateAllControls),
                 checked = settings.disableCLD,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(disableCLD = checked) }
@@ -1025,6 +1032,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_experimental_screen_translate, R.string.narrate_screen_translate, settings.narrateAllControls),
                 checked = settings.experimentalScreenTranslate,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(experimentalScreenTranslate = checked) }
@@ -1046,6 +1054,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_multi_target, R.string.narrate_multi_target, settings.narrateAllControls),
                 checked = settings.multiTargetEnabled,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(multiTargetEnabled = checked) }
@@ -1067,6 +1076,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_translit_output, R.string.narrate_translit_output, settings.narrateAllControls),
                 checked = settings.enableOutputTransliteration,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(enableOutputTransliteration = checked) }
@@ -1088,6 +1098,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_translit_input, R.string.narrate_translit_input, settings.narrateAllControls),
                 checked = settings.showTransliterationOnInput,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(showTransliterationOnInput = checked) }
@@ -1109,6 +1120,7 @@ fun SettingsScreen(
               )
 
               Switch(
+                modifier = narratedControl(R.string.settings_translit_japanese_spaces, R.string.narrate_translit_japanese, settings.narrateAllControls),
                 checked = settings.addSpacesForJapaneseTransliteration,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(addSpacesForJapaneseTransliteration = checked) }
@@ -1129,6 +1141,7 @@ fun SettingsScreen(
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
               )
               Switch(
+                modifier = narratedControl(R.string.settings_translate_pdf_images, R.string.narrate_pdf_images, settings.narrateAllControls),
                 checked = settings.translatePdfImages,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(translatePdfImages = checked) }
@@ -1148,6 +1161,7 @@ fun SettingsScreen(
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
               )
               Switch(
+                modifier = narratedControl(R.string.settings_camera_live_default, R.string.narrate_camera_live, settings.narrateAllControls),
                 checked = settings.liveCameraOverlayEnabled,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(liveCameraOverlayEnabled = checked) }
@@ -1173,6 +1187,7 @@ fun SettingsScreen(
                 )
               }
               Switch(
+                modifier = narratedControl(R.string.settings_register_browser, R.string.narrate_register_browser, settings.narrateAllControls),
                 checked = settings.registerAsBrowser,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(registerAsBrowser = checked) }
@@ -1198,6 +1213,7 @@ fun SettingsScreen(
                 )
               }
               Switch(
+                modifier = narratedControl(R.string.settings_http_server_title, R.string.narrate_http_server, settings.narrateAllControls),
                 checked = settings.httpServerEnabled,
                 onCheckedChange = { checked ->
                   onSettingsChange { it.copy(httpServerEnabled = checked) }
@@ -1232,6 +1248,7 @@ fun SettingsScreen(
               )
             }
             Switch(
+              modifier = narratedControl(R.string.settings_narrate_all, R.string.narrate_narrate_all, settings.narrateAllControls),
               checked = settings.narrateAllControls,
               onCheckedChange = { checked -> onSettingsChange { it.copy(narrateAllControls = checked) } },
             )
