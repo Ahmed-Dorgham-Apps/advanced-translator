@@ -72,6 +72,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             ~/.cargo/bin
+            app/src/main/bindings/target
+            app/src/main/model-converter/target
+            app/bindings-bindgen/target
           key: ${{ runner.os }}-${{ matrix.abi }}-${{ hashFiles('app/src/main/bindings/Cargo.lock', 'app/model-converter/Cargo.lock', 'app/src/main/bindings/Cargo.toml') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.abi }}-
