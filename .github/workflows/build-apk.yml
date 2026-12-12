@@ -72,7 +72,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             ~/.cargo/bin
-          key: ${{ runner.os }}-${{ matrix.abi }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties', 'app/src/main/bindings/Cargo.lock', 'app/model-converter/Cargo.lock') }}
+          key: ${{ runner.os }}-${{ matrix.abi }}-${{ hashFiles('app/src/main/bindings/Cargo.lock', 'app/model-converter/Cargo.lock', 'app/src/main/bindings/Cargo.toml') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.abi }}-
             ${{ runner.os }}-
