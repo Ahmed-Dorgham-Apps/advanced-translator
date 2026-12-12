@@ -406,4 +406,9 @@
     <string name="narrate_share_image">Sends the translated picture to another app.</string>
     <string name="narrate_clear_input">Empties the text box so you can start again.</string>
     <string name="narrate_ocr_mode">Switches how Japanese text is read: automatic, vertical, or horizontal.</string>
+    <string name="narrate_source_screen">Translates whatever is showing on another app\'s screen, as it changes.</string>
+    <string name="narrate_source_voice">Listens to you and puts what you say into the text box, in the source language.</string>
+    <string name="narrate_source_camera">Opens the camera, takes a photo, and translates the text in it.</string>
+    <string name="narrate_source_photos">Lets you pick a picture from the gallery and translates the text in it.</string>
+    <string name="narrate_source_document">Lets you pick a document, such as a PDF, and translates it.</string>
 </resources>

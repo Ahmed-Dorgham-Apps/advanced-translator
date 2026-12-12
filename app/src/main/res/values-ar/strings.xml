@@ -381,4 +381,9 @@
     <string name="narrate_share_image">يرسل الصورة المترجَمة إلى تطبيق آخر.</string>
     <string name="narrate_clear_input">يفرّغ مربع النص لتبدأ من جديد.</string>
     <string name="narrate_ocr_mode">يبدّل طريقة قراءة النص الياباني: تلقائي، أو رأسي، أو أفقي.</string>
+    <string name="narrate_source_screen">يترجم ما يظهر على شاشة تطبيق آخر أثناء تغيّره.</string>
+    <string name="narrate_source_voice">يستمع إليك ويضع كلامك في مربع النص بلغة المصدر.</string>
+    <string name="narrate_source_camera">يفتح الكاميرا ويأخذ صورة ويترجم النص الذي فيها.</string>
+    <string name="narrate_source_photos">يتيح لك اختيار صورة من المعرض ويترجم النص الذي فيها.</string>
+    <string name="narrate_source_document">يتيح لك اختيار مستند مثل PDF وترجمته.</string>
 </resources>

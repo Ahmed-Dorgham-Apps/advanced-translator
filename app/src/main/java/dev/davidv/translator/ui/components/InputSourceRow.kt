@@ -45,6 +45,7 @@ import dev.davidv.translator.TranslatorMessage
 private class InputSource(
   val iconRes: Int,
   val label: String,
+  val explanation: String,
   val onClick: () -> Unit,
 )
 
@@ -66,6 +67,7 @@ private fun rememberInputSources(
     InputSource(
       iconRes = R.drawable.videocam,
       label = stringResource(R.string.a11y_translate_screen_live),
+      explanation = stringResource(R.string.narrate_source_screen),
       onClick = {
         if (isAutoSource) {
           Toast.makeText(context, context.getString(R.string.screen_translate_needs_source), Toast.LENGTH_LONG).show()
@@ -76,14 +78,34 @@ private fun rememberInputSources(
     ).takeIf { screenTranslateEnabled }
   val voice =
     speechInput?.let {
-      InputSource(iconRes = R.drawable.mic, label = stringResource(R.string.a11y_voice_input), onClick = it)
+      InputSource(
+        iconRes = R.drawable.mic,
+        label = stringResource(R.string.a11y_voice_input),
+        explanation = stringResource(R.string.narrate_source_voice),
+        onClick = it,
+      )
     }
   return listOfNotNull(
     screen,
     voice,
-    InputSource(R.drawable.camera, stringResource(R.string.a11y_source_camera), onCameraClick),
-    InputSource(R.drawable.gallery, stringResource(R.string.a11y_source_photos), actions.pickPhotos),
-    InputSource(R.drawable.draft, stringResource(R.string.a11y_source_document), actions.pickDocs),
+    InputSource(
+      R.drawable.camera,
+      stringResource(R.string.a11y_source_camera),
+      stringResource(R.string.narrate_source_camera),
+      onCameraClick,
+    ),
+    InputSource(
+      R.drawable.gallery,
+      stringResource(R.string.a11y_source_photos),
+      stringResource(R.string.narrate_source_photos),
+      actions.pickPhotos,
+    ),
+    InputSource(
+      R.drawable.draft,
+      stringResource(R.string.a11y_source_document),
+      stringResource(R.string.narrate_source_document),
+      actions.pickDocs,
+    ),
   )
 }
 
@@ -113,6 +135,7 @@ fun InputSourceRow(
       ActionPillButton(
         iconRes = source.iconRes,
         contentDescription = source.label,
+        explanation = source.explanation,
         onClick = source.onClick,
       )
     }
