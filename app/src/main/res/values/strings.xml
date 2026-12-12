@@ -352,4 +352,35 @@
     <string name="ui_language_system">Phone language</string>
     <string name="ui_language_arabic">العربية</string>
     <string name="ui_language_english">English</string>
+
+    <!-- Help screen -->
+    <string name="help_title">Help</string>
+    <string name="help_row_get_help">Get help</string>
+    <string name="help_row_report">Report a problem</string>
+    <string name="help_row_support">Support development</string>
+    <string name="help_row_whatsapp">Message on WhatsApp</string>
+    <string name="help_row_comment">Send a comment</string>
+    <string name="help_row_suggestion">Send a suggestion</string>
+    <string name="help_narr_get_help">A spoken guide that explains how to use the app, step by step.</string>
+    <string name="help_narr_report">Opens a form to send us a problem you hit. The app version and your device details go with it automatically.</string>
+    <string name="help_narr_support">Opens three ways to reach us: WhatsApp, sending a comment, or sending a suggestion.</string>
+    <string name="help_narr_whatsapp">Opens a WhatsApp chat with the developer directly.</string>
+    <string name="help_narr_comment">Opens a form to send a note about the app.</string>
+    <string name="help_narr_suggestion">Opens a form to send an idea or a feature you want.</string>
+    <string name="settings_narrate_all">Explain every control</string>
+    <string name="settings_narrate_all_summary">Speak a short explanation of each control when the screen reader reaches it.</string>
+
+    <!-- Feedback form -->
+    <string name="feedback_title_problem">Report a problem</string>
+    <string name="feedback_title_comment">Send a comment</string>
+    <string name="feedback_title_suggestion">Send a suggestion</string>
+    <string name="feedback_hint">Write your message here</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sending">Sending…</string>
+    <string name="feedback_sent">Sent. Thank you.</string>
+    <string name="feedback_failed">Could not send. Check your connection and try again.</string>
+    <string name="feedback_offline">Sending needs an internet connection.</string>
+    <string name="feedback_empty">Write something first.</string>
+    <string name="feedback_attached">App version and device details are attached automatically.</string>
+    <string name="a11y_feedback_field">Your message</string>
 </resources>

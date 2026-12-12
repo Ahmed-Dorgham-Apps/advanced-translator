@@ -76,6 +76,7 @@ class SettingsManager(
     val useExternalStorage = prefs.getBoolean("use_external_storage", defaults.useExternalStorage)
     val fontFactor = prefs.getFloat("font_factor", defaults.fontFactor)
     val uiLanguage = prefs.getString("ui_language", defaults.uiLanguage) ?: defaults.uiLanguage
+    val narrateAllControls = prefs.getBoolean("narrate_all_controls", defaults.narrateAllControls)
     val showTransliterationOnInput = prefs.getBoolean("show_transliteration_on_input", defaults.showTransliterationOnInput)
     val onlyShowOutputOnReadonlyModal =
       prefs.getBoolean(
@@ -193,6 +194,7 @@ class SettingsManager(
       httpServerPort = httpServerPort,
       httpServerBindMode = httpServerBindMode,
       uiLanguage = uiLanguage,
+      narrateAllControls = narrateAllControls,
     )
   }
 
@@ -256,6 +258,9 @@ class SettingsManager(
         } else {
           remove("ui_language")
         }
+      }
+      if (newSettings.narrateAllControls != currentSettings.narrateAllControls) {
+        putBoolean("narrate_all_controls", newSettings.narrateAllControls)
       }
       if (newSettings.showTransliterationOnInput != currentSettings.showTransliterationOnInput) {
         putBoolean("show_transliteration_on_input", newSettings.showTransliterationOnInput)

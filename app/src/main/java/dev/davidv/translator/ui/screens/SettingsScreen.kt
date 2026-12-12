@@ -1206,22 +1206,30 @@ fun SettingsScreen(
         HttpServerCard(settings = settings, onSettingsChange = onSettingsChange)
       }
 
-      AboutCard(
-        onHowToUse = onHowToUse,
-        onGetHelp = {
-          val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-          clipboard.setPrimaryClip(ClipData.newPlainText("App logs", captureAppLogs()))
-          Toast.makeText(context, context.getString(R.string.settings_logs_copied), Toast.LENGTH_SHORT).show()
-          context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/DavidVentura/offline-translator/issues")),
-          )
-        },
-        onSupport = {
-          context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://liberapay.com/DavidV/")),
-          )
-        },
-      )
+      AboutCard(onGetHelp = onHowToUse)
+
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+              Text(
+                text = stringResource(R.string.settings_narrate_all),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              Text(
+                text = stringResource(R.string.settings_narrate_all_summary),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+            Switch(
+              checked = settings.narrateAllControls,
+              onCheckedChange = { checked -> onSettingsChange { it.copy(narrateAllControls = checked) } },
+            )
+          }
 
           Text(
             text = stringResource(R.string.settings_ui_language),
@@ -1287,9 +1295,7 @@ fun SettingsScreen(
 
 @Composable
 private fun AboutCard(
-  onHowToUse: () -> Unit,
   onGetHelp: () -> Unit,
-  onSupport: () -> Unit,
 ) {
   val context = LocalContext.current
   val versionName =
@@ -1310,9 +1316,7 @@ private fun AboutCard(
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
       )
 
-      AboutNavRow(label = stringResource(R.string.howto_title), iconRes = R.drawable.question, onClick = onHowToUse)
-      AboutNavRow(label = stringResource(R.string.settings_about_get_help), iconRes = R.drawable.info, onClick = onGetHelp)
-      AboutNavRow(label = stringResource(R.string.settings_about_support), iconRes = R.drawable.heart, onClick = onSupport)
+      AboutNavRow(label = stringResource(R.string.help_row_get_help), iconRes = R.drawable.info, onClick = onGetHelp)
 
       Text(
         text = stringResource(R.string.settings_version, versionName),

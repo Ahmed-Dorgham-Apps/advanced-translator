@@ -327,4 +327,35 @@
     <string name="ui_language_system">لغة الهاتف</string>
     <string name="ui_language_arabic">العربية</string>
     <string name="ui_language_english">English</string>
+
+    <!-- شاشة المساعدة -->
+    <string name="help_title">المساعدة</string>
+    <string name="help_row_get_help">الحصول على مساعدة</string>
+    <string name="help_row_report">الإبلاغ عن مشكلة</string>
+    <string name="help_row_support">ادعم التطوير</string>
+    <string name="help_row_whatsapp">مراسلة على واتساب</string>
+    <string name="help_row_comment">إرسال تعليق</string>
+    <string name="help_row_suggestion">إرسال اقتراح</string>
+    <string name="help_narr_get_help">دليل صوتي يشرح طريقة استخدام التطبيق خطوة بخطوة.</string>
+    <string name="help_narr_report">يفتح نموذجًا لإرسال مشكلة واجهتك، ويُرفق معه إصدار التطبيق وبيانات جهازك تلقائيًا.</string>
+    <string name="help_narr_support">يفتح ثلاث طرق للوصول إلينا: واتساب، أو إرسال تعليق، أو إرسال اقتراح.</string>
+    <string name="help_narr_whatsapp">يفتح محادثة واتساب مع المطوّر مباشرة.</string>
+    <string name="help_narr_comment">يفتح نموذجًا لإرسال ملاحظة عن التطبيق.</string>
+    <string name="help_narr_suggestion">يفتح نموذجًا لإرسال فكرة أو ميزة تريدها.</string>
+    <string name="settings_narrate_all">شرح كل زر</string>
+    <string name="settings_narrate_all_summary">ينطق شرحًا قصيرًا لكل زر عندما يصل إليه قارئ الشاشة.</string>
+
+    <!-- نموذج الملاحظات -->
+    <string name="feedback_title_problem">الإبلاغ عن مشكلة</string>
+    <string name="feedback_title_comment">إرسال تعليق</string>
+    <string name="feedback_title_suggestion">إرسال اقتراح</string>
+    <string name="feedback_hint">اكتب رسالتك هنا</string>
+    <string name="feedback_send">إرسال</string>
+    <string name="feedback_sending">جارٍ الإرسال…</string>
+    <string name="feedback_sent">تم الإرسال. شكرًا لك.</string>
+    <string name="feedback_failed">لم يتم الإرسال. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.</string>
+    <string name="feedback_offline">الإرسال يحتاج اتصالًا بالإنترنت.</string>
+    <string name="feedback_empty">اكتب شيئًا أولًا.</string>
+    <string name="feedback_attached">يُرفق إصدار التطبيق وبيانات الجهاز تلقائيًا.</string>
+    <string name="a11y_feedback_field">رسالتك</string>
 </resources>

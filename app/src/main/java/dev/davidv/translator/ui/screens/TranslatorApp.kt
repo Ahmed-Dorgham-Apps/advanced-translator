@@ -76,6 +76,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.davidv.translator.FeedbackConfig
 import dev.davidv.translator.AppSettings
 import dev.davidv.translator.DownloadId
 import dev.davidv.translator.DownloadRequest
@@ -362,6 +363,7 @@ fun TranslatorApp(
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var pendingDocumentSave by remember { mutableStateOf<PendingDocumentSave?>(null) }
+  var feedbackKind by remember { mutableStateOf(FeedbackKind.PROBLEM) }
   val saveTranslatedDocument =
     rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
       val pending = pendingDocumentSave
@@ -815,9 +817,33 @@ fun TranslatorApp(
                   app.adblockManager.reload()
                 },
                 onHowToUse = {
-                  navController.navigate("how_to_use")
+                  navController.navigate("help")
                 },
               )
+            }
+            composable("help") {
+              HelpScreen(
+                onBack = { navController.popBackStack() },
+                onOpenGuide = { navController.navigate("how_to_use") },
+                onOpenFeedback = { kind ->
+                  feedbackKind = kind
+                  navController.navigate("feedback")
+                },
+                whatsAppAvailable = FeedbackConfig.SUPPORT_WHATSAPP_NUMBER.isNotEmpty(),
+                onWhatsApp = {
+                  val number = FeedbackConfig.SUPPORT_WHATSAPP_NUMBER
+                  if (number.isNotEmpty()) {
+                    runCatching {
+                      context.startActivity(
+                        Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$number")),
+                      )
+                    }
+                  }
+                },
+              )
+            }
+            composable("feedback") {
+              FeedbackScreen(kind = feedbackKind, onBack = { navController.popBackStack() })
             }
             composable("how_to_use") {
               HowToUseScreen(onBack = { navController.popBackStack() })

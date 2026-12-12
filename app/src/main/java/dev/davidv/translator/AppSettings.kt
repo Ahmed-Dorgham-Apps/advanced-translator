@@ -72,4 +72,6 @@ data class AppSettings(
   val httpServerBindMode: HttpServerBindMode = HttpServerBindMode.LOCALHOST,
   // Empty means "follow the system language". Otherwise an IETF tag such as "ar" or "en".
   val uiLanguage: String = "",
+  // When on, every control also speaks a short explanation of what it does.
+  val narrateAllControls: Boolean = false,
 )
