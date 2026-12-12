@@ -383,4 +383,8 @@
     <string name="feedback_empty">Write something first.</string>
     <string name="feedback_attached">App version and device details are attached automatically.</string>
     <string name="a11y_feedback_field">Your message</string>
+
+    <string name="narrate_screen_settings">Settings. Everything you can change about the app: languages, translation behaviour, where the popup appears, and the app language at the bottom.</string>
+    <string name="narrate_screen_help">Help. Three rows: get help, report a problem, and support development.</string>
+    <string name="narrate_screen_guide">The guide. Each card explains one way to use the translator, and each row has its title and its explanation.</string>
 </resources>

@@ -50,6 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.davidv.translator.R
+import dev.davidv.translator.ui.components.AnnounceOnOpen
 import dev.davidv.translator.ui.components.AppCard
 
 /**
@@ -70,6 +71,8 @@ fun HelpScreen(
   whatsAppAvailable: Boolean = true,
 ) {
   var supportExpanded by remember { mutableStateOf(false) }
+
+  AnnounceOnOpen(enabled = true, text = stringResource(R.string.narrate_screen_help))
 
   Scaffold(
     containerColor = MaterialTheme.colorScheme.surfaceContainer,

@@ -84,6 +84,7 @@ import dev.davidv.translator.HttpServerBindMode
 import dev.davidv.translator.Language
 import dev.davidv.translator.LanguageCatalog
 import dev.davidv.translator.PermissionHelper
+import dev.davidv.translator.ui.components.AnnounceOnOpen
 import dev.davidv.translator.R
 import dev.davidv.translator.ReadonlyModalOutputAlignment
 import dev.davidv.translator.ReadonlyPopupSize
@@ -258,6 +259,11 @@ fun SettingsScreen(
   val context = LocalContext.current
   var showPermissionDialog by remember { mutableStateOf(false) }
   var accessibilityServiceOffered by remember { mutableStateOf(isAccessibilityServiceOffered(context)) }
+
+  AnnounceOnOpen(
+    enabled = settings.narrateAllControls,
+    text = stringResource(R.string.narrate_screen_settings),
+  )
 
   val permissionLauncher =
     rememberLauncherForActivityResult(

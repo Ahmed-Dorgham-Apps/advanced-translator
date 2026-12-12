@@ -846,7 +846,7 @@ fun TranslatorApp(
               FeedbackScreen(kind = feedbackKind, onBack = { navController.popBackStack() })
             }
             composable("how_to_use") {
-              HowToUseScreen(onBack = { navController.popBackStack() })
+              HowToUseScreen(onBack = { navController.popBackStack() }, narrate = settings.narrateAllControls)
             }
             composable("live_camera") {
               val liveSelection = selection

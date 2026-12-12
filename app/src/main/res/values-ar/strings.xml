@@ -358,4 +358,8 @@
     <string name="feedback_empty">اكتب شيئًا أولًا.</string>
     <string name="feedback_attached">يُرفق إصدار التطبيق وبيانات الجهاز تلقائيًا.</string>
     <string name="a11y_feedback_field">رسالتك</string>
+
+    <string name="narrate_screen_settings">الإعدادات. كل ما يمكنك تغييره في التطبيق: اللغات، وسلوك الترجمة، ومكان النافذة المنبثقة، ولغة التطبيق في الأسفل.</string>
+    <string name="narrate_screen_help">المساعدة. ثلاثة صفوف: الحصول على مساعدة، والإبلاغ عن مشكلة، وادعم التطوير.</string>
+    <string name="narrate_screen_guide">الدليل. كل بطاقة تشرح طريقة لاستخدام المترجم، ولكل صف عنوانه وشرحه.</string>
 </resources>

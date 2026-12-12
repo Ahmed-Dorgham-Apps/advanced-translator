@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.davidv.translator.R
+import dev.davidv.translator.ui.components.AnnounceOnOpen
 import dev.davidv.translator.ui.components.AppCard
 import dev.davidv.translator.ui.theme.TranslatorTheme
 
@@ -108,7 +109,12 @@ private val sections =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HowToUseScreen(onBack: () -> Unit) {
+fun HowToUseScreen(
+  onBack: () -> Unit,
+  narrate: Boolean = true,
+) {
+  AnnounceOnOpen(enabled = narrate, text = stringResource(R.string.narrate_screen_guide))
+
   Scaffold(
     containerColor = MaterialTheme.colorScheme.surfaceContainer,
     topBar = {
