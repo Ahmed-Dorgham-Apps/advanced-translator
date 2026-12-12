@@ -167,6 +167,7 @@ private fun HttpServerCard(
   settings: AppSettings,
   onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
+  val narrateHttpBindText = stringResource(R.string.narrate_http_bind)
   AppCard(
     modifier = Modifier.fillMaxWidth().testTag("export-section:HttpServer"),
   ) {
@@ -276,7 +277,6 @@ fun SettingsScreen(
   val narrateAlignmentText = stringResource(R.string.narrate_readonly_align)
   val narrateBackgroundModeText = stringResource(R.string.narrate_background_mode)
   val narrateAssistantActionText = stringResource(R.string.narrate_assistant_action)
-  val narrateHttpBindText = stringResource(R.string.narrate_http_bind)
 
   val permissionLauncher =
     rememberLauncherForActivityResult(

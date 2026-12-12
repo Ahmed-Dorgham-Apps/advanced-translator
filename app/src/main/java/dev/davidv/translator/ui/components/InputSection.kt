@@ -118,7 +118,6 @@ fun InputSection(
             } else {
               stringResource(R.string.a11y_speak_input)
             },
-          explanation = stringResource(R.string.narrate_speak_input),
         )
       }
       if (canInputDict) {
