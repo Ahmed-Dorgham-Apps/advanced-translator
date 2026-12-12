@@ -297,7 +297,9 @@ private fun VoicePickerDialog(
           ) {
             Icon(
               painter = painterResource(id = R.drawable.cancel),
-              contentDescription = stringResource(R.string.a11y_close),
+              contentDescription =
+                stringResource(R.string.a11y_close) +
+                  if (NarrationState.enabled) ". " + stringResource(R.string.narrate_voice_close) else "",
               modifier = Modifier.size(18.dp),
             )
           }

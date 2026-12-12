@@ -432,4 +432,12 @@
     <string name="narrate_paste">Puts what you copied into the text box.</string>
     <string name="narrate_replace_text">Puts the translation back into the app you were typing in, in place of what you wrote.</string>
     <string name="narrate_flip_image">Switches between the translated picture and the original one.</string>
+    <string name="a11y_capture_picture">Take a picture</string>
+    <string name="narrate_capture">Takes the picture and translates the text in it.</string>
+    <string name="narrate_torch">Turns the camera light on or off.</string>
+    <string name="narrate_live_overlay">Shows the translation over the live picture instead of beside it.</string>
+    <string name="narrate_rotate">Turns the page a quarter turn.</string>
+    <string name="narrate_rect_crop">Switches from the four-corner crop to a rectangular crop.</string>
+    <string name="narrate_align_help">Explains the corner points and how to adjust them.</string>
+    <string name="narrate_voice_close">Closes the voice list and keeps the voice you already had.</string>
 </resources>

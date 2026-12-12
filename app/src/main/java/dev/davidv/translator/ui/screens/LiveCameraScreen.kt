@@ -96,6 +96,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -110,6 +112,7 @@ import dev.davidv.translator.LivePlanarOcrEngine
 import dev.davidv.translator.R
 import dev.davidv.translator.TranslatorMessage
 import dev.davidv.translator.ui.components.LanguageSelector
+import dev.davidv.translator.ui.components.NarrationState
 import dev.davidv.translator.ui.components.LiveGlSurfaceView
 import java.io.File
 import java.util.concurrent.Executor
@@ -919,6 +922,9 @@ private fun BottomControls(
   onCapture: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val captureText =
+    stringResource(R.string.a11y_capture_picture) +
+      if (NarrationState.enabled) ". " + stringResource(R.string.narrate_capture) else ""
   Row(
     modifier =
       modifier
@@ -933,7 +939,9 @@ private fun BottomControls(
     ) {
       Icon(
         painter = painterResource(if (torchOn) R.drawable.flash_on else R.drawable.flash_off),
-        contentDescription = if (torchOn) stringResource(R.string.a11y_torch_on) else stringResource(R.string.a11y_torch_off),
+        contentDescription =
+          (if (torchOn) stringResource(R.string.a11y_torch_on) else stringResource(R.string.a11y_torch_off)) +
+            if (NarrationState.enabled) ". " + stringResource(R.string.narrate_torch) else "",
         tint = if (hasFlashUnit) Color.White else Color.White.copy(alpha = 0.3f),
       )
     }
@@ -947,20 +955,21 @@ private fun BottomControls(
           .padding(6.dp)
           .clip(CircleShape)
           .background(if (isCapturing) Color.White.copy(alpha = 0.5f) else Color.White)
-          .clickable(enabled = !isCapturing, onClick = onCapture),
+          .clickable(enabled = !isCapturing, onClick = onCapture)
+          .semantics { contentDescription = captureText },
     )
 
     IconButton(onClick = onLiveOverlayToggle) {
       Icon(
         painter = painterResource(R.drawable.auto_awesome),
         contentDescription =
-          if (liveOverlayOn) {
+          (if (liveOverlayOn) {
             stringResource(
               R.string.a11y_live_overlay_on,
             )
           } else {
             stringResource(R.string.a11y_live_overlay_off)
-          },
+          }) + if (NarrationState.enabled) ". " + stringResource(R.string.narrate_live_overlay) else "",
         tint =
           when {
             !liveOverlayAvailable -> Color.White.copy(alpha = 0.25f)

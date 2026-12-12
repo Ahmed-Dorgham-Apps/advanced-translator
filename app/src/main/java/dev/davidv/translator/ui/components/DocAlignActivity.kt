@@ -80,6 +80,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.IntentCompat
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.lifecycleScope
+import dev.davidv.translator.ui.components.NarrationState
 import dev.davidv.translator.UiLocale
 import dev.davidv.translator.R
 import dev.davidv.translator.TranslatorApplication
@@ -316,7 +317,9 @@ private fun DocAlignScreen(
       IconButton(onClick = { helpVisible = true }) {
         Icon(
           painter = painterResource(id = R.drawable.help_outline),
-          contentDescription = stringResource(R.string.a11y_help),
+          contentDescription =
+            stringResource(R.string.a11y_help) +
+              if (NarrationState.enabled) ". " + stringResource(R.string.narrate_align_help) else "",
           tint = Color.White,
         )
       }
@@ -351,14 +354,18 @@ private fun DocAlignScreen(
       IconButton(onClick = { rotate90Clockwise() }) {
         Icon(
           painter = painterResource(id = R.drawable.rotate_right),
-          contentDescription = stringResource(R.string.a11y_rotate_90),
+          contentDescription =
+            stringResource(R.string.a11y_rotate_90) +
+              if (NarrationState.enabled) ". " + stringResource(R.string.narrate_rotate) else "",
           tint = Color.White,
         )
       }
       IconButton(onClick = onSwitchToRect) {
         Icon(
           painter = painterResource(id = R.drawable.activity_zone),
-          contentDescription = stringResource(R.string.a11y_switch_rectangular_crop),
+          contentDescription =
+            stringResource(R.string.a11y_switch_rectangular_crop) +
+              if (NarrationState.enabled) ". " + stringResource(R.string.narrate_rect_crop) else "",
           tint = Color.White,
         )
       }

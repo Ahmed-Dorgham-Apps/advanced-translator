@@ -407,4 +407,12 @@
     <string name="narrate_paste">يضع ما نسخته في مربع النص.</string>
     <string name="narrate_replace_text">يعيد الترجمة إلى التطبيق الذي كنت تكتب فيه بدلًا مما كتبته.</string>
     <string name="narrate_flip_image">يبدّل بين الصورة المترجَمة والصورة الأصلية.</string>
+    <string name="a11y_capture_picture">التقط صورة</string>
+    <string name="narrate_capture">يأخذ الصورة ويترجم النص الذي فيها.</string>
+    <string name="narrate_torch">يشغّل إضاءة الكاميرا أو يطفئها.</string>
+    <string name="narrate_live_overlay">يعرض الترجمة فوق الصورة المباشرة بدل جانبها.</string>
+    <string name="narrate_rotate">يدوّر الصفحة ربع دورة.</string>
+    <string name="narrate_rect_crop">ينتقل من الاقتصاص بالزوايا الأربع إلى الاقتصاص المستطيل.</string>
+    <string name="narrate_align_help">يشرح نقاط الزوايا وكيف تعدّلها.</string>
+    <string name="narrate_voice_close">يغلق قائمة الأصوات ويُبقي الصوت الذي اخترته من قبل.</string>
 </resources>
