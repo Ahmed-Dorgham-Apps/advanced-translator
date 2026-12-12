@@ -67,6 +67,7 @@ fun ShareImage(onMessage: (TranslatorMessage) -> Unit) {
   ActionPillButton(
     iconRes = R.drawable.share,
     contentDescription = stringResource(R.string.a11y_share_image),
+    explanation = stringResource(R.string.narrate_share_image),
     showBackdrop = true,
     onClick = { onMessage(TranslatorMessage.ShareTranslatedImage) },
   )
@@ -86,6 +87,7 @@ fun JapaneseOcrModeToggle(
   ActionPillButton(
     iconRes = iconRes,
     contentDescription = description,
+    explanation = stringResource(R.string.narrate_ocr_mode),
     showBackdrop = true,
     onClick = { onMessage(TranslatorMessage.ToggleJapaneseOcrMode) },
   )
@@ -99,6 +101,7 @@ fun ClearInput(
   ActionPillButton(
     iconRes = R.drawable.cancel,
     contentDescription = stringResource(R.string.a11y_clear_input),
+    explanation = stringResource(R.string.narrate_clear_input),
     showBackdrop = showBackdrop,
     onClick = { onMessage(TranslatorMessage.ClearInput) },
   )
@@ -220,8 +223,12 @@ fun ActionPillButton(
   showBackdrop: Boolean = false,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
+  explanation: String? = null,
   onClick: () -> Unit,
 ) {
+  val narrate = NarrationState.enabled
+  val spoken =
+    if (narrate && !explanation.isNullOrBlank()) "$contentDescription. $explanation" else contentDescription
   if (showBackdrop) {
     Surface(
       modifier = modifier,
@@ -235,7 +242,7 @@ fun ActionPillButton(
       ) {
         Icon(
           painterResource(id = iconRes),
-          contentDescription = contentDescription,
+          contentDescription = spoken,
           tint = Color.White,
         )
       }
@@ -248,7 +255,7 @@ fun ActionPillButton(
     ) {
       Icon(
         painterResource(id = iconRes),
-        contentDescription = contentDescription,
+        contentDescription = spoken,
         tint =
           if (enabled) {
             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)

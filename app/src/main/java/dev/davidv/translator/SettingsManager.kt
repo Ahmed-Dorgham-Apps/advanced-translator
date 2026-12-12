@@ -195,7 +195,7 @@ class SettingsManager(
       httpServerBindMode = httpServerBindMode,
       uiLanguage = uiLanguage,
       narrateAllControls = narrateAllControls,
-    )
+    ).also { dev.davidv.translator.ui.components.NarrationState.enabled = narrateAllControls }
   }
 
   fun update(transform: (AppSettings) -> AppSettings) {
@@ -261,6 +261,7 @@ class SettingsManager(
       }
       if (newSettings.narrateAllControls != currentSettings.narrateAllControls) {
         putBoolean("narrate_all_controls", newSettings.narrateAllControls)
+        dev.davidv.translator.ui.components.NarrationState.enabled = newSettings.narrateAllControls
       }
       if (newSettings.showTransliterationOnInput != currentSettings.showTransliterationOnInput) {
         putBoolean("show_transliteration_on_input", newSettings.showTransliterationOnInput)

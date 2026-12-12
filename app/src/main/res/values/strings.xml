@@ -391,9 +391,9 @@
     <string name="narrate_clear_browsing">Deletes cookies, cache and local storage of the built-in browser every time it closes.</string>
     <string name="narrate_tts_urls">When the app reads text aloud, it reads web addresses and hashtags too instead of skipping them.</string>
     <string name="narrate_hide_input">In the popup, hides the original text and leaves only the translation.</string>
-    <string name="narrate_external_storage">Stores downloaded language packs in shared storage instead of the app's own folder, so they survive reinstalling the app.</string>
+    <string name="narrate_external_storage">Stores downloaded language packs in shared storage instead of the app\'s own folder, so they survive reinstalling the app.</string>
     <string name="narrate_no_autodetect">Stops the app guessing the source language; you choose it yourself.</string>
-    <string name="narrate_screen_translate">Translates the text showing on another app's screen. Experimental, so it can miss or overlap.</string>
+    <string name="narrate_screen_translate">Translates the text showing on another app\'s screen. Experimental, so it can miss or overlap.</string>
     <string name="narrate_multi_target">Lets you keep more than one target language and switch between them quickly.</string>
     <string name="narrate_translit_output">Shows the translated text in Latin letters underneath, for languages you cannot read.</string>
     <string name="narrate_translit_input">Shows the original text in Latin letters underneath.</string>
@@ -403,4 +403,7 @@
     <string name="narrate_register_browser">Makes the app appear in the list when you open a link from another app, so you can translate the page.</string>
     <string name="narrate_http_server">Lets other apps on the same phone ask this app for translations over a local connection.</string>
     <string name="narrate_narrate_all">When the screen reader reaches any control, it also says what that control does.</string>
+    <string name="narrate_share_image">Sends the translated picture to another app.</string>
+    <string name="narrate_clear_input">Empties the text box so you can start again.</string>
+    <string name="narrate_ocr_mode">Switches how Japanese text is read: automatic, vertical, or horizontal.</string>
 </resources>

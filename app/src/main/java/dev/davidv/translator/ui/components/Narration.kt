@@ -20,11 +20,26 @@ package dev.davidv.translator.ui.components
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+
+/**
+ * Whether the user asked every control to explain itself. Provided once at the app root from the
+ * settings, so a control deep in the tree does not have to thread the flag through every parameter.
+ */
+val LocalNarrationEnabled = compositionLocalOf { false }
+
+/**
+ * The same flag for code that is not a composable, such as the action buttons built outside a
+ * settings scope. SettingsManager keeps it in step with the stored setting.
+ */
+object NarrationState {
+  @Volatile var enabled: Boolean = false
+}
 
 /**
  * Speaks [text] through the active screen reader when this screen opens.

@@ -378,4 +378,7 @@
     <string name="narrate_register_browser">يجعل التطبيق يظهر في القائمة عند فتح رابط من تطبيق آخر، لتترجم الصفحة.</string>
     <string name="narrate_http_server">يسمح لتطبيقات أخرى على نفس الهاتف بطلب الترجمات من هذا التطبيق عبر اتصال محلي.</string>
     <string name="narrate_narrate_all">عندما يصل قارئ الشاشة إلى أي زر، يقول أيضًا ما يفعله هذا الزر.</string>
+    <string name="narrate_share_image">يرسل الصورة المترجَمة إلى تطبيق آخر.</string>
+    <string name="narrate_clear_input">يفرّغ مربع النص لتبدأ من جديد.</string>
+    <string name="narrate_ocr_mode">يبدّل طريقة قراءة النص الياباني: تلقائي، أو رأسي، أو أفقي.</string>
 </resources>
