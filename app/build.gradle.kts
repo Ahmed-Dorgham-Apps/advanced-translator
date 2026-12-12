@@ -31,8 +31,8 @@ android {
     applicationId = "dev.davidv.translator"
     minSdk = 23
     targetSdk = 36
-    versionCode = 38
-    versionName = "0.8.13"
+    versionCode = 39
+    versionName = "0.8.14"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

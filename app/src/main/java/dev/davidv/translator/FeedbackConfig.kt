@@ -28,5 +28,5 @@ object FeedbackConfig {
   const val ENDPOINT: String = "https://advanced-translator-feedback.shamil-store.workers.dev"
 
   /** Where «مراسلة على واتساب» opens a chat. */
-  const val SUPPORT_WHATSAPP_NUMBER: String = ""
+  const val SUPPORT_WHATSAPP_NUMBER: String = "201508172271"
 }

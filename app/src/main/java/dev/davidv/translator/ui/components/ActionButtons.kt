@@ -274,6 +274,7 @@ fun ToolIconButton(
   iconRes: Int,
   contentDescription: String,
   onClick: () -> Unit,
+  explanation: String? = null,
   modifier: Modifier = Modifier,
   active: Boolean = false,
   enabled: Boolean = true,
@@ -281,6 +282,8 @@ fun ToolIconButton(
   // can explain why the feature is unavailable (e.g. a toast).
   available: Boolean = true,
 ) {
+  val spokenDescription =
+    if (NarrationState.enabled && !explanation.isNullOrBlank()) "$contentDescription. $explanation" else contentDescription
   val background =
     if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent
   val tint =
@@ -305,7 +308,7 @@ fun ToolIconButton(
   ) {
     Icon(
       painterResource(id = iconRes),
-      contentDescription = contentDescription,
+      contentDescription = spokenDescription,
       tint = tint,
       modifier = Modifier.size(dimens.toolIconSize),
     )

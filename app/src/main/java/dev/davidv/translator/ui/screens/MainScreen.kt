@@ -88,6 +88,7 @@ import dev.davidv.translator.singleScript
 import dev.davidv.translator.ui.DictionaryState
 import dev.davidv.translator.ui.SpeechState
 import dev.davidv.translator.ui.SpeechTarget
+import dev.davidv.translator.ui.components.NarrationState
 import dev.davidv.translator.ui.components.ActionPillButton
 import dev.davidv.translator.ui.components.AlternativesDrawer
 import dev.davidv.translator.ui.components.AlternativesTarget
@@ -238,7 +239,9 @@ fun MainScreen(
             ) {
               Icon(
                 painterResource(id = R.drawable.check),
-                contentDescription = stringResource(R.string.a11y_replace_text),
+                contentDescription =
+                  stringResource(R.string.a11y_replace_text) +
+                    if (NarrationState.enabled) ". " + stringResource(R.string.narrate_replace_text) else "",
                 modifier = Modifier.size(20.dp),
               )
             }
@@ -378,13 +381,14 @@ fun MainScreen(
                     ActionPillButton(
                       iconRes = R.drawable.flip,
                       contentDescription =
-                        if (showOriginal) {
+                        (if (showOriginal) {
                           stringResource(
                             R.string.a11y_show_translated_image,
                           )
                         } else {
                           stringResource(R.string.a11y_show_original_image)
-                        },
+                        }) +
+                          if (NarrationState.enabled) ". " + stringResource(R.string.narrate_flip_image) else "",
                       showBackdrop = true,
                       onClick = { showOriginal = !showOriginal },
                     )

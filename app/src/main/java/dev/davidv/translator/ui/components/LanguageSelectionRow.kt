@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -61,6 +63,10 @@ fun LanguageSelectionRow(
   detectedInstalled: Language? = null,
   showAutoOption: Boolean = false,
 ) {
+  val sourceSelectorText = stringResource(R.string.narrate_source_selector)
+  val targetSelectorText = stringResource(R.string.narrate_target_selector)
+  val settingsButtonText = stringResource(R.string.narrate_settings_button)
+  val expandButtonText = stringResource(R.string.narrate_expand_button)
   val dimens = AppLayout.dimens
   val titleStyle =
     MaterialTheme.typography.titleMedium.copy(
@@ -83,7 +89,16 @@ fun LanguageSelectionRow(
       onLanguageSelected = { language ->
         onMessage(TranslatorMessage.FromLang(language))
       },
-      modifier = Modifier.widthIn(max = dimens.languageSelectorMaxWidth),
+      modifier =
+        Modifier
+          .widthIn(max = dimens.languageSelectorMaxWidth)
+          .then(
+            if (NarrationState.enabled) {
+              Modifier.semantics { contentDescription = sourceSelectorText }
+            } else {
+              Modifier
+            },
+          ),
       isAutoSource = isAutoSource,
       detectedInstalled = detectedInstalled,
       showAutoOption = showAutoOption,
@@ -103,7 +118,16 @@ fun LanguageSelectionRow(
       onLanguageSelected = { language ->
         onMessage(TranslatorMessage.ToLang(language))
       },
-      modifier = Modifier.widthIn(max = dimens.languageSelectorMaxWidth),
+      modifier =
+        Modifier
+          .widthIn(max = dimens.languageSelectorMaxWidth)
+          .then(
+            if (NarrationState.enabled) {
+              Modifier.semantics { contentDescription = targetSelectorText }
+            } else {
+              Modifier
+            },
+          ),
       centered = false,
       textStyle = titleStyle,
     )
@@ -114,7 +138,12 @@ fun LanguageSelectionRow(
       IconButton(onClick = onSettings, modifier = Modifier.size(dimens.languageRowButtonSize)) {
         Icon(
           painterResource(id = drawable.second),
-          contentDescription = drawable.first,
+          contentDescription =
+            if (NarrationState.enabled) {
+              drawable.first + ". " + if (drawable.second == R.drawable.settings) settingsButtonText else expandButtonText
+            } else {
+              drawable.first
+            },
         )
       }
     } else {
@@ -135,7 +164,9 @@ fun LanguageSwapButton(
   ) {
     Icon(
       painterResource(id = R.drawable.compare),
-      contentDescription = stringResource(R.string.a11y_reverse_translation_direction),
+      contentDescription =
+        stringResource(R.string.a11y_reverse_translation_direction) +
+          if (NarrationState.enabled) ". " + stringResource(R.string.narrate_swap) else "",
       tint = MaterialTheme.colorScheme.primary,
       modifier = Modifier.size(20.dp),
     )

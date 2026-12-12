@@ -89,6 +89,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.davidv.translator.ui.components.NarrationState
 import dev.davidv.translator.DictionaryInfo
 import dev.davidv.translator.DownloadId
 import dev.davidv.translator.DownloadManager
@@ -530,7 +531,9 @@ private fun VoiceRow(
           ) {
             Icon(
               painter = painterResource(id = actionIcon),
-              contentDescription = actionDescription,
+              contentDescription =
+                actionDescription +
+                  if (NarrationState.enabled) ". " + stringResource(R.string.narrate_lang_action) else "",
               modifier = Modifier.size(20.dp),
               tint = iconTint,
             )
@@ -571,7 +574,8 @@ private fun SampleButton(
       val description = if (isPlaying) "Stop sample" else "Play sample"
       Icon(
         painter = painterResource(id = iconRes),
-        contentDescription = description,
+        contentDescription =
+          description + if (NarrationState.enabled) ". " + stringResource(R.string.narrate_lang_sample) else "",
         modifier = Modifier.size(20.dp),
         tint = tint,
       )
@@ -597,7 +601,9 @@ private fun FavoriteButton(
   ) {
     Icon(
       painter = painterResource(id = if (isFavorite) R.drawable.star_filled else R.drawable.star),
-      contentDescription = if (isFavorite) stringResource(R.string.a11y_favorite_remove) else stringResource(R.string.a11y_favorite_add),
+      contentDescription =
+        (if (isFavorite) stringResource(R.string.a11y_favorite_remove) else stringResource(R.string.a11y_favorite_add)) +
+          if (NarrationState.enabled) ". " + stringResource(R.string.narrate_lang_favorite) else "",
       tint = if (isFavorite) Color.Unspecified else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
       modifier = Modifier.size(18.dp),
     )

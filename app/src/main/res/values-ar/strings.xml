@@ -386,4 +386,25 @@
     <string name="narrate_source_camera">يفتح الكاميرا ويأخذ صورة ويترجم النص الذي فيها.</string>
     <string name="narrate_source_photos">يتيح لك اختيار صورة من المعرض ويترجم النص الذي فيها.</string>
     <string name="narrate_source_document">يتيح لك اختيار مستند مثل PDF وترجمته.</string>
+    <string name="narrate_default_from">اللغة التي يبدأ بها التطبيق كلغة المصدر للترجمة.</string>
+    <string name="narrate_default_to">اللغة التي يبدأ بها التطبيق كلغة الترجمة.</string>
+    <string name="narrate_popup_position">مكان ظهور النافذة العائمة على الشاشة.</string>
+    <string name="narrate_font_size">حجم عرض النص المترجَم.</string>
+    <string name="narrate_assistant_action">ما يحدث عند استدعاء المساعد: صورة ثابتة أو الكاميرا المباشرة أو غيرهما.</string>
+    <string name="narrate_background_mode">كيف يستمر التطبيق في العمل بعد الانتقال إلى تطبيق آخر.</string>
+    <string name="narrate_http_bind">واجهات الشبكة التي يستمع عليها خادم الترجمة المحلي.</string>
+    <string name="narrate_readonly_align">طريقة محاذاة النص المترجَم داخل النافذة.</string>
+    <string name="narrate_settings_button">يفتح الإعدادات حيث تغيّر اللغات وسلوك الترجمة ولغة التطبيق.</string>
+    <string name="narrate_expand_button">يفتح المترجم على الشاشة كاملة بدل النافذة الصغيرة.</string>
+    <string name="narrate_swap">يبدّل لغة المصدر ولغة الترجمة.</string>
+    <string name="narrate_source_selector">اللغة التي تترجم منها. يفتح القائمة لتغييرها.</string>
+    <string name="narrate_target_selector">اللغة التي تترجم إليها. يفتح القائمة لتغييرها.</string>
+    <string name="narrate_lang_action">ينزّل ملفات هذه اللغة اللازمة للترجمة، أو يحذفها لتوفير المساحة.</string>
+    <string name="narrate_lang_sample">يشغّل نموذجًا قصيرًا بهذا الصوت لتسمعه قبل الاختيار.</string>
+    <string name="narrate_lang_favorite">يضع هذه اللغة في المفضلة أو يزيلها منها.</string>
+    <string name="narrate_speak_input">يقرأ النص الأصلي بصوت عالٍ بلغته.</string>
+    <string name="narrate_dict_mode">يشغّل القاموس أو يوقفه للنص الذي تكتبه.</string>
+    <string name="narrate_paste">يضع ما نسخته في مربع النص.</string>
+    <string name="narrate_replace_text">يعيد الترجمة إلى التطبيق الذي كنت تكتب فيه بدلًا مما كتبته.</string>
+    <string name="narrate_flip_image">يبدّل بين الصورة المترجَمة والصورة الأصلية.</string>
 </resources>

@@ -411,4 +411,25 @@
     <string name="narrate_source_camera">Opens the camera, takes a photo, and translates the text in it.</string>
     <string name="narrate_source_photos">Lets you pick a picture from the gallery and translates the text in it.</string>
     <string name="narrate_source_document">Lets you pick a document, such as a PDF, and translates it.</string>
+    <string name="narrate_default_from">The language the app starts with as the source of the translation.</string>
+    <string name="narrate_default_to">The language the app starts with as the translation target.</string>
+    <string name="narrate_popup_position">Where the floating popup appears on the screen.</string>
+    <string name="narrate_font_size">How large the translated text is shown.</string>
+    <string name="narrate_assistant_action">What happens when you summon the assistant: a still picture, the live camera, and so on.</string>
+    <string name="narrate_background_mode">How the app keeps working after you switch to another app.</string>
+    <string name="narrate_http_bind">Which network interfaces the local translation server listens on.</string>
+    <string name="narrate_readonly_align">How the translated text is lined up in the popup.</string>
+    <string name="narrate_settings_button">Opens settings, where you change the languages, how translation behaves, and the app language.</string>
+    <string name="narrate_expand_button">Opens the translator full screen instead of the small popup.</string>
+    <string name="narrate_swap">Swaps the source and target languages.</string>
+    <string name="narrate_source_selector">The language you translate from. Opens the list to change it.</string>
+    <string name="narrate_target_selector">The language you translate into. Opens the list to change it.</string>
+    <string name="narrate_lang_action">Downloads the files this language needs in order to translate, or deletes them to free up space.</string>
+    <string name="narrate_lang_sample">Plays a short sample with this voice so you can hear it before choosing.</string>
+    <string name="narrate_lang_favorite">Puts this language in your favourites, or takes it out.</string>
+    <string name="narrate_speak_input">Reads the original text aloud in its own language.</string>
+    <string name="narrate_dict_mode">Turns the dictionary on or off for the text you type.</string>
+    <string name="narrate_paste">Puts what you copied into the text box.</string>
+    <string name="narrate_replace_text">Puts the translation back into the app you were typing in, in place of what you wrote.</string>
+    <string name="narrate_flip_image">Switches between the translated picture and the original one.</string>
 </resources>

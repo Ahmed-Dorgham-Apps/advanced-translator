@@ -84,7 +84,10 @@ import dev.davidv.translator.HttpServerBindMode
 import dev.davidv.translator.Language
 import dev.davidv.translator.LanguageCatalog
 import dev.davidv.translator.PermissionHelper
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import dev.davidv.translator.ui.components.AnnounceOnOpen
+import dev.davidv.translator.ui.components.NarrationState
 import dev.davidv.translator.ui.components.narratedControl
 import dev.davidv.translator.R
 import dev.davidv.translator.ReadonlyModalOutputAlignment
@@ -107,6 +110,7 @@ import kotlin.math.roundToInt
 @Composable
 private fun LanguageDropdown(
   label: String,
+  explanation: String,
   selectedLanguage: Language?,
   availableLanguages: List<Language>,
   onLanguageSelected: (Language) -> Unit,
@@ -136,7 +140,8 @@ private fun LanguageDropdown(
       modifier =
         Modifier
           .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-          .fillMaxWidth(),
+          .fillMaxWidth()
+          .then(if (NarrationState.enabled) Modifier.semantics { contentDescription = "$label. $explanation" } else Modifier),
       colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
     )
     ExposedDropdownMenu(
@@ -218,7 +223,8 @@ private fun HttpServerCard(
           modifier =
             Modifier
               .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-              .fillMaxWidth(),
+              .fillMaxWidth()
+              .then(if (NarrationState.enabled) Modifier.semantics { contentDescription = narrateHttpBindText } else Modifier),
           colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
         )
         ExposedDropdownMenu(
@@ -265,6 +271,12 @@ fun SettingsScreen(
     enabled = settings.narrateAllControls,
     text = stringResource(R.string.narrate_screen_settings),
   )
+
+  // Read outside the semantics blocks: stringResource is composable, and those lambdas are not.
+  val narrateAlignmentText = stringResource(R.string.narrate_readonly_align)
+  val narrateBackgroundModeText = stringResource(R.string.narrate_background_mode)
+  val narrateAssistantActionText = stringResource(R.string.narrate_assistant_action)
+  val narrateHttpBindText = stringResource(R.string.narrate_http_bind)
 
   val permissionLauncher =
     rememberLauncherForActivityResult(
@@ -368,6 +380,7 @@ fun SettingsScreen(
 
           LanguageDropdown(
             label = stringResource(R.string.settings_default_from),
+            explanation = stringResource(R.string.narrate_default_from),
             selectedLanguage = settings.defaultSourceLanguageCode?.let { catalog.languageByCode(it) },
             availableLanguages = sourceLanguages,
             onLanguageSelected = { language ->
@@ -377,6 +390,7 @@ fun SettingsScreen(
 
           LanguageDropdown(
             label = stringResource(R.string.settings_default_to),
+            explanation = stringResource(R.string.narrate_default_to),
             selectedLanguage = catalog.languageByCode(settings.defaultTargetLanguageCode),
             availableLanguages = targetLanguages,
             onLanguageSelected = { language ->
@@ -619,7 +633,8 @@ fun SettingsScreen(
                 Modifier
                   .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                   .fillMaxWidth()
-                  .testTag("export-options:settings_popup_position"),
+                  .testTag("export-options:settings_popup_position")
+                  .then(if (NarrationState.enabled) Modifier.semantics { contentDescription = narrateAlignmentText } else Modifier),
               colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
             )
             ExposedDropdownMenu(
@@ -764,7 +779,8 @@ fun SettingsScreen(
               modifier =
                 Modifier
                   .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                  .fillMaxWidth(),
+                  .fillMaxWidth()
+                  .then(if (NarrationState.enabled) Modifier.semantics { contentDescription = narrateAssistantActionText } else Modifier),
               colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
             )
             ExposedDropdownMenu(
@@ -821,7 +837,8 @@ fun SettingsScreen(
                 Modifier
                   .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                   .fillMaxWidth()
-                  .testTag("export-options:settings_background_mode"),
+                  .testTag("export-options:settings_background_mode")
+                  .then(if (NarrationState.enabled) Modifier.semantics { contentDescription = narrateBackgroundModeText } else Modifier),
               colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
             )
             ExposedDropdownMenu(

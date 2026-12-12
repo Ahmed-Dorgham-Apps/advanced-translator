@@ -118,6 +118,7 @@ fun InputSection(
             } else {
               stringResource(R.string.a11y_speak_input)
             },
+          explanation = stringResource(R.string.narrate_speak_input),
         )
       }
       if (canInputDict) {
@@ -132,6 +133,7 @@ fun InputSection(
               },
             ),
           active = inputDictMode,
+          explanation = stringResource(R.string.narrate_dict_mode),
           onClick = onToggleInputDict,
         )
       }
@@ -139,12 +141,14 @@ fun InputSection(
         ToolIconButton(
           iconRes = R.drawable.cancel,
           contentDescription = stringResource(R.string.a11y_clear_input),
+          explanation = stringResource(R.string.narrate_clear_input),
           onClick = { onMessage(TranslatorMessage.ClearInput) },
         )
       } else if (rememberClipboardHasText()) {
         ToolIconButton(
           iconRes = R.drawable.paste,
           contentDescription = stringResource(R.string.a11y_paste),
+          explanation = stringResource(R.string.narrate_paste),
           onClick = { pasteFromClipboard(context, onMessage) },
         )
       }
